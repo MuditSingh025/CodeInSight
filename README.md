@@ -1,34 +1,39 @@
-# CodeInSight
+# CodeInSight 
 
-AI-powered code review and improvement system built from scratch with Python.
+A FastAPI-based backend system that analyzes code and stores review history.
 
-## What you get
+## Overview
 
-- FastAPI backend for review APIs
-- Streamlit frontend for interactive reviews
-- Rule-based static analysis engine
-- Optional OpenAI augmentation (`OPENAI_API_KEY`)
-- PostgreSQL persistence for review history
-- Starter test suite
+CodeInSight is a backend application built using FastAPI that allows users to submit code for analysis and retrieve previous review history. The system processes code input and returns structured feedback, while storing results in a database for future access.
 
+## Features
+
+- Submit code for review via API  
+- Process code using a review engine  
+- Store review results in a database  
+- Retrieve past reviews with history endpoint  
+- Health check endpoint for service status
+
+  ## Tech Stack
+
+- FastAPI  
+- PostgreSQL  
+- SQLAlchemy  
+- Python  
+  
 ## Project structure
 
 ```text
 CodeInSight/
-  backend/
-    db.py
-    entities.py
-    main.py
-    models.py
-    repository.py
-    providers.py
-    review_engine.py
-  frontend/
-    app.py
-  tests/
-    test_review_engine.py
-  requirements.txt
-  .env.example
+backend/
+frontend/
+tests/
+alembic/
+.env.example
+.gitignore
+README.md
+alembic.ini
+requirements.txt
 ```
 
 ## Setup
@@ -94,23 +99,34 @@ In another terminal:
 python -m streamlit run frontend/app.py
 ```
 
-## Example API call
+## 📊 API Endpoints
 
-```bash
-curl -X POST "http://127.0.0.1:8000/review" ^
-  -H "Content-Type: application/json" ^
-  -d "{\"code\":\"print('hello')\",\"language\":\"python\",\"use_llm\":false}"
-```
+### Health Check
+GET /health
 
-## Review history API
+Response:
+```json
+{
+  "status": "ok"
+}
+POST /review
 
-```bash
-curl "http://127.0.0.1:8000/reviews?limit=10"
-```
+Request:
+{
+  "code": "print('hello')",
+  "language": "python",
+  "use_llm": false
+}
 
-## Next upgrades
+---
 
-- Add repo ingestion (GitHub URL -> file fetch -> batch review)
-- Add language-specific linters (ruff, eslint, bandit, semgrep)
-- Add auth + team dashboards + review history
-- Add CI checks and PR comment bot
+## 🔹 Fix Future Improvements
+
+```md
+## 🔮 Future Improvements
+
+- Advanced code complexity analysis  
+- Better optimization suggestions  
+- Multi-language support  
+- Authentication system  
+- GitHub repository integration  
