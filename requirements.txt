@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+pydantic
+python-dotenv
+httpx
+streamlit
+pytest
+pytest-asyncio
+sqlalchemy
+psycopg2-binary
+alembic
